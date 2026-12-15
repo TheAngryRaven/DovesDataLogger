@@ -12,6 +12,110 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
 
 ## [Unreleased]
 
+## [4.2.0] - 2026-12-15
+
+MINOR — new features and fixes, backwards compatible. Track files, log
+filenames, the DOVEX layout and the BLE command protocol are unchanged
+from 4.1.0; drag sessions add a `race_mode=DRAG` header value through the
+same trailing-column scheme `SPRINT` already uses, so older readers simply
+ignore it.
+
+**Headline for every user: the SD/watchdog boot fixes.** A firmware
+reboot (leaving Bluetooth or USB transfer, an OTA update, the reboot
+combo) could hand the next boot to a watchdog that reset it in the middle
+of talking to the SD card, leaving the card unresponsive until the unit
+was fully powered off — seen in the field as an SD FAULT or a
+"not formatted" prompt on a good card. See Fixed. The SD FAULT page now
+also shows the boot cause and the card's error code on its last line.
+
+> **Updating from before 4.1.0?** Read the 4.1.0 note below first: that
+> release permanently converts the NFC pads to GPIO and reboots once on
+> its first boot, and 4.2.0 inherits it. A unit with no LED strip wired
+> is otherwise unaffected.
+
+Drag mode (automatic and manual) is live in every build. Entries marked
+*(beta channel)* are SensorEgg work, compiled out of the published images
+(`BIRDSEYE_ENABLE_SENSOREGG` stays off in release, as does the beta-only
+loop profiler).
+
+### Added
+- *(beta channel)* **SensorEgg GATT link** (plan 0018): a paired egg is no longer just
+  overheard — during races and on the Egg/Camera test pages the logger
+  now **connects** as BLE central and consumes the egg's PerchWerks
+  Sensor Service: it reads the pod's self-describing channel table
+  (nothing egg-specific is hardcoded — a future pod with different
+  channels parses with zero logger changes), anchors a clock fit on a
+  timed Clock read with a `boot_id` epoch (an egg reboot is detected,
+  logged and re-anchored, never silently interleaved), and streams
+  acquisition-stamped per-channel sample frames into the exact same
+  data surface the beacon feeds — DOVEX columns, race pages and the LED
+  behave identically on either transport. The beacon remains the
+  unclaimed/disconnected fallback and the pairing transport; while
+  streaming, the 44 % scan duty isn't paid at all. EGG TEST shows
+  `rf:GATT` and the live MTU. SensorEgg builds run
+  `Bluefruit.begin(1, 1)` with deliberately skinny central parameters —
+  the camera link still wins every tradeoff, and `SENSOREGG_SLEEP()`
+  drops the pod link for transfers and shutdown.
+- *(beta channel)* **SensorEgg pairing menu + live-data test page** (plan 0017): a new
+  **Egg** row on the main menu (SensorEgg builds only). Pairing is
+  window-gated: open the logger's 2-minute capture window, long-press
+  the egg's button, and the first egg heard advertising its own pairing
+  window is stored — to the new `sensoregg_mac` setting, applied live,
+  with the paired page offering Back / Test / Unpair (persist-first,
+  exactly like the camera). Unpaired = accept-any, as before. The new
+  **EGG TEST** page latches the race-gated scanner on at the desk and
+  shows the full live picture: rf link tri-state, protocol version,
+  EGT/CJ/AUX/battery, sequence + measured packet rate, PAIR/FAULT
+  flags, and the active MAC filter. The camera test page's egg soak
+  line works on a desk again (it had silently died when plan 0012
+  race-gated the scanner) — entering it latches the egg bench mode too.
+  The MAC parse/format/byte-order helpers live in the host-tested
+  `sensoregg_protocol` unit.
+- **Manual drag mode — the christmas tree** (plan 0016): Drag now asks
+  **Automatic or Manual** after the distance. Manual stages like a strip:
+  stop, and the LED bar lights a white staging pip, then three yellows at
+  the sportsman-tree 500 ms cadence, then green — mirrored on the screen
+  as STOP TO STAGE, a big 3…2…1 countdown, and a flashing GO. Moving
+  during the yellows is a RED LIGHT foul; sitting still 5 s after green
+  is FAILED TO LAUNCH; both flash red and wait for a button, and every
+  run ends on a results screen (ET, trap, 0-60, and a new **reaction
+  time**) that re-arms on any button. The screen stays pinned to staging
+  info for the whole manual session; hold Select 2 s to end it.
+  Automatic mode is unchanged.
+- **Drag mode** (plan 0015): main menu → **Drag** → pick a distance
+  (1/8 Mile, 1000 ft, 1/4 Mile, 1/2 Mile, 1 Mile) and the session starts
+  — no track file, no detection. The device stages at a standstill,
+  starts the clock rollout-style (11.25 in past the staged position),
+  and ends the run at the target distance, reporting ET, trap speed,
+  and a 0-60 mph split; it re-arms automatically for the next pass. All
+  runs land in one DOVEX session with `race_mode=DRAG` (the laps line is
+  the run ETs — same backwards-compatible trailing-column scheme as
+  SPRINT). The run state machine is the host-tested `drag_timer` unit.
+
+### Changed
+- **CI: stale DovesLapTimer-pin notes corrected.** `compile-sketch.yml`
+  claimed the release pin could not compile BETA source (no tag carrying
+  `CrossingEngine`/`SprintTimer`), and CLAUDE.md said the sim pins the
+  library's `BETA` branch. Neither is true any more: `v4.3.0`'s `src/` is
+  identical to the library's `BETA`, and the sim defaults to `v4.3.0`,
+  overridden to `BETA` only for BETA-targeted builds. Comments and docs
+  only — no build behavior changes.
+- **CI: the release PR now compiles the release configuration.** The
+  flags-off `compile-stock-arm` job builds both boards (it was Sense
+  only), and on the BETA → master PR it links the release library pin
+  (`v4.3.0`) instead of the library's `BETA` — so that PR compiles
+  exactly what `release.yml` will build (release library, no feature
+  flags, both boards). Before, BETA source met the pinned library and the
+  flags-off non-Sense image for the first time on the tag push.
+- **CI: a release tag must match the firmware's own version.** The OTA
+  manifest's version is taken from the git tag, but devices report
+  `FIRMWARE_VERSION` from `project.h` — tagging `v4.2.0` on a tree still
+  saying `4.1.0` published a manifest no updated device could ever
+  satisfy, so the companion app would offer the update forever.
+  `release.yml` now fails the tag build before anything is built or
+  published unless the tag equals `FIRMWARE_VERSION` and `CHANGELOG.md`
+  has a `## [x.y.z]` heading for it.
+
 ### Fixed
 - **Drag mode review fixes** (plans 0015/0016):
   - A GPS fix lost mid-pass and never regained no longer wedges manual
@@ -96,7 +200,7 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
   attached to the USB port it reset the device every ~4 s. It now feeds
   the WDT while it waits. Developer builds only — shipped images don't
   define `HAS_DEBUG`.
-- **SensorEgg GATT link can no longer wedge "streaming" with no link**
+- *(beta channel)* **SensorEgg GATT link can no longer wedge "streaming" with no link**
   (plan 0018 review). If the egg dropped in the instant between the
   bring-up finishing and the main loop committing it, the disconnect was
   overwritten and the logger sat in STREAMING with no connection — the
@@ -106,7 +210,7 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
   "connected" state with no connection handle is reconciled back to the
   retry path, and a ready flag left over from an earlier bring-up can't
   be consumed by a later one.
-- **Shutdown and BLE transfer mode can no longer leave a SensorEgg link
+- *(beta channel)* **Shutdown and BLE transfer mode can no longer leave a SensorEgg link
   up** (plan 0018 review). If the egg connection was completing inside
   the radio at the moment the logger went to sleep or entered transfer
   mode, the pending-connect cancel was a no-op and the link finished
@@ -114,7 +218,7 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
   session or charging park. The logger now drops such a late connection
   the moment it arrives, and ignores the disconnect of a connection it
   never adopted.
-- **SensorEgg GATT stream no longer holds stale values** (plan 0018
+- *(beta channel)* **SensorEgg GATT stream no longer holds stale values** (plan 0018
   review). Fields only the beacon carries were kept from the last beacon
   while the stream's frames kept the link "fresh": a thermocouple fault
   seen once could read `*TC FAULT*` for the whole session, and a pod
@@ -125,13 +229,13 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
   as soon as its own channel stops arriving (the 1 s rule for EGT/CJ; a
   slow channel gets one frame of slack at its own rate, e.g. 2 s for a
   1 s intake-air channel).
-- **A refused SensorEgg connect no longer costs 15 s of silence** (plan
+- *(beta channel)* **A refused SensorEgg connect no longer costs 15 s of silence** (plan
   0018 review). When the radio refused the connection request outright,
   the logger still waited out the full 10 s connect timeout and 5 s
   backoff with the scanner paused, so neither the GATT stream nor the
   beacon fed the EGT readout. It now backs off immediately and resumes
   the scanner.
-- **SensorEgg GATT frames of any legal size are received, and lost frames
+- *(beta channel)* **SensorEgg GATT frames of any legal size are received, and lost frames
   are visible** (plan 0018 review). The logger's receive slots held only
   32 bytes, so an egg batching more than 11 samples per frame (the spec
   allows 117) had every such frame silently discarded while the link
@@ -139,95 +243,17 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
   (244 bytes), the running count of dropped frames shows on EGG TEST as
   `D<n>`, and drops in three consecutive seconds drop the link so the
   beacon takes over instead of streaming into the floor.
-- **SensorEgg battery over GATT honours the pod's declared scaling**
+- *(beta channel)* **SensorEgg battery over GATT honours the pod's declared scaling**
   (plan 0018 review). The battery channel's raw value was used as a
   percent directly, ignoring the scale/offset the pod's channel table
   declares, so a pod reporting in tenths of a percent would have read as
   "unknown". It now converts like every other channel and clamps to
   0–100.
-- **A failing SD card is no longer hammered during egg pairing** (plan
+- *(beta channel)* **A failing SD card is no longer hammered during egg pairing** (plan
   0017 review). When saving a newly captured egg failed, the logger
   retried the settings write on every matching beacon — about ten full
   read-modify-writes of `SETTINGS.json` a second for up to two minutes.
   Retries are now paced at about once a second.
-
-### Added
-- **SensorEgg GATT link** (plan 0018): a paired egg is no longer just
-  overheard — during races and on the Egg/Camera test pages the logger
-  now **connects** as BLE central and consumes the egg's PerchWerks
-  Sensor Service: it reads the pod's self-describing channel table
-  (nothing egg-specific is hardcoded — a future pod with different
-  channels parses with zero logger changes), anchors a clock fit on a
-  timed Clock read with a `boot_id` epoch (an egg reboot is detected,
-  logged and re-anchored, never silently interleaved), and streams
-  acquisition-stamped per-channel sample frames into the exact same
-  data surface the beacon feeds — DOVEX columns, race pages and the LED
-  behave identically on either transport. The beacon remains the
-  unclaimed/disconnected fallback and the pairing transport; while
-  streaming, the 44 % scan duty isn't paid at all. EGG TEST shows
-  `rf:GATT` and the live MTU. SensorEgg builds run
-  `Bluefruit.begin(1, 1)` with deliberately skinny central parameters —
-  the camera link still wins every tradeoff, and `SENSOREGG_SLEEP()`
-  drops the pod link for transfers and shutdown.
-- **SensorEgg pairing menu + live-data test page** (plan 0017): a new
-  **Egg** row on the main menu (SensorEgg builds only). Pairing is
-  window-gated: open the logger's 2-minute capture window, long-press
-  the egg's button, and the first egg heard advertising its own pairing
-  window is stored — to the new `sensoregg_mac` setting, applied live,
-  with the paired page offering Back / Test / Unpair (persist-first,
-  exactly like the camera). Unpaired = accept-any, as before. The new
-  **EGG TEST** page latches the race-gated scanner on at the desk and
-  shows the full live picture: rf link tri-state, protocol version,
-  EGT/CJ/AUX/battery, sequence + measured packet rate, PAIR/FAULT
-  flags, and the active MAC filter. The camera test page's egg soak
-  line works on a desk again (it had silently died when plan 0012
-  race-gated the scanner) — entering it latches the egg bench mode too.
-  The MAC parse/format/byte-order helpers live in the host-tested
-  `sensoregg_protocol` unit.
-- **Manual drag mode — the christmas tree** (plan 0016): Drag now asks
-  **Automatic or Manual** after the distance. Manual stages like a strip:
-  stop, and the LED bar lights a white staging pip, then three yellows at
-  the sportsman-tree 500 ms cadence, then green — mirrored on the screen
-  as STOP TO STAGE, a big 3…2…1 countdown, and a flashing GO. Moving
-  during the yellows is a RED LIGHT foul; sitting still 5 s after green
-  is FAILED TO LAUNCH; both flash red and wait for a button, and every
-  run ends on a results screen (ET, trap, 0-60, and a new **reaction
-  time**) that re-arms on any button. The screen stays pinned to staging
-  info for the whole manual session; hold Select 2 s to end it.
-  Automatic mode is unchanged.
-- **Drag mode** (plan 0015): main menu → **Drag** → pick a distance
-  (1/8 Mile, 1000 ft, 1/4 Mile, 1/2 Mile, 1 Mile) and the session starts
-  — no track file, no detection. The device stages at a standstill,
-  starts the clock rollout-style (11.25 in past the staged position),
-  and ends the run at the target distance, reporting ET, trap speed,
-  and a 0-60 mph split; it re-arms automatically for the next pass. All
-  runs land in one DOVEX session with `race_mode=DRAG` (the laps line is
-  the run ETs — same backwards-compatible trailing-column scheme as
-  SPRINT). The run state machine is the host-tested `drag_timer` unit.
-
-### Changed
-- **CI: stale DovesLapTimer-pin notes corrected.** `compile-sketch.yml`
-  claimed the release pin could not compile BETA source (no tag carrying
-  `CrossingEngine`/`SprintTimer`), and CLAUDE.md said the sim pins the
-  library's `BETA` branch. Neither is true any more: `v4.3.0`'s `src/` is
-  identical to the library's `BETA`, and the sim defaults to `v4.3.0`,
-  overridden to `BETA` only for BETA-targeted builds. Comments and docs
-  only — no build behavior changes.
-- **CI: the release PR now compiles the release configuration.** The
-  flags-off `compile-stock-arm` job builds both boards (it was Sense
-  only), and on the BETA → master PR it links the release library pin
-  (`v4.3.0`) instead of the library's `BETA` — so that PR compiles
-  exactly what `release.yml` will build (release library, no feature
-  flags, both boards). Before, BETA source met the pinned library and the
-  flags-off non-Sense image for the first time on the tag push.
-- **CI: a release tag must match the firmware's own version.** The OTA
-  manifest's version is taken from the git tag, but devices report
-  `FIRMWARE_VERSION` from `project.h` — tagging `v4.2.0` on a tree still
-  saying `4.1.0` published a manifest no updated device could ever
-  satisfy, so the companion app would offer the update forever.
-  `release.yml` now fails the tag build before anything is built or
-  published unless the tag equals `FIRMWARE_VERSION` and `CHANGELOG.md`
-  has a `## [x.y.z]` heading for it.
 
 ## [4.1.0] - 2026-08-24
 
