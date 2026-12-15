@@ -1,25 +1,25 @@
 {
-  "version": "4.1.0-beta.5e48bf0",
+  "version": "4.2.0-beta.c206c94",
   "channel": "beta",
-  "commit": "5e48bf0",
+  "commit": "c206c94",
   "branch": "BETA",
-  "publishedAt": "2026-09-30T03:15:22Z",
+  "publishedAt": "2026-12-15T19:01:41Z",
   "builds": {
     "BirdsEye-sense": {
       "variant": "sense",
       "dfuZip": "https://theangryraven.github.io/DovesDataLogger/beta/BirdsEye-sense.zip",
       "appBin": "https://theangryraven.github.io/DovesDataLogger/beta/BirdsEye-sense.bin",
       "uf2": "https://theangryraven.github.io/DovesDataLogger/beta/BirdsEye-sense.uf2",
-      "appCrc32": "ba61ed4a",
-      "appSize": 389808
+      "appCrc32": "9fcaa7ea",
+      "appSize": 390448
     },
     "BirdsEye-nonsense": {
       "variant": "nonsense",
       "dfuZip": "https://theangryraven.github.io/DovesDataLogger/beta/BirdsEye-nonsense.zip",
       "appBin": "https://theangryraven.github.io/DovesDataLogger/beta/BirdsEye-nonsense.bin",
       "uf2": "https://theangryraven.github.io/DovesDataLogger/beta/BirdsEye-nonsense.uf2",
-      "appCrc32": "d9965038",
-      "appSize": 389792
+      "appCrc32": "3bcfb095",
+      "appSize": 390448
     }
   }
 }
