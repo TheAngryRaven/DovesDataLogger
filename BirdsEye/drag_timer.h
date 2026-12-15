@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_DRAG_TIMER_H
+#define BIRDSEYE_DRAG_TIMER_H
 
 #include <stdint.h>
 
@@ -262,3 +263,5 @@ class DragTimer {
 double distanceFeet(double lat1, double lng1, double lat2, double lng2);
 
 }  // namespace drag_timer
+
+#endif  // BIRDSEYE_DRAG_TIMER_H

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SENSOREGG_H
+#define BIRDSEYE_SENSOREGG_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -222,3 +223,5 @@ uint16_t sensoreggGattMtu();
 // full, or oversize). Shown on EGG TEST as D<n>; drops in 3 consecutive
 // 1 s windows drop the link so the beacon path takes over.
 uint32_t sensoreggFrameDrops();
+
+#endif  // BIRDSEYE_SENSOREGG_H

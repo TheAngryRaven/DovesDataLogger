@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_GPS_VALIDATION_H
+#define BIRDSEYE_GPS_VALIDATION_H
 
 ///////////////////////////////////////////
 // GPS VALIDATION
@@ -38,3 +39,5 @@ bool isSampleValid(const GpsSample& s);
 bool isNumericString(const char* s, size_t max_len);
 
 }  // namespace gps_validation
+
+#endif  // BIRDSEYE_GPS_VALIDATION_H

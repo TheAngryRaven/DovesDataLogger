@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_PROFILING_H
+#define BIRDSEYE_PROFILING_H
 
 #include <stdint.h>
 
@@ -208,3 +209,5 @@ void PROFILING_SLEEP();
   } while (0)
 
 #endif  // BIRDSEYE_ENABLE_PROFILING
+
+#endif  // BIRDSEYE_PROFILING_H

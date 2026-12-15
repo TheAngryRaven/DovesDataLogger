@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_DISPLAY_UI_H
+#define BIRDSEYE_DISPLAY_UI_H
 
 ///////////////////////////////////////////
 // DISPLAY / UI MODULE
@@ -45,3 +46,5 @@ bool anyButtonPressed();
 void displayLoop();
 void handleMenuPageSelection();
 void handleRunningPageSelection();
+
+#endif  // BIRDSEYE_DISPLAY_UI_H

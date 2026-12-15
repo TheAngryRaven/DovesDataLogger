@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_INSTA360_PROTOCOL_H
+#define BIRDSEYE_INSTA360_PROTOCOL_H
 
 ///////////////////////////////////////////
 // INSTA360 X4 BLE PROTOCOL
@@ -124,3 +125,5 @@ enum class RecordObs : uint8_t { kUnknown, kIdle, kRecording };
 RecordObs parseRecordingState(const uint8_t* data, size_t len);
 
 }  // namespace insta360_protocol
+
+#endif  // BIRDSEYE_INSTA360_PROTOCOL_H

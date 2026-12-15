@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SENSOREGG_GATT_H
+#define BIRDSEYE_SENSOREGG_GATT_H
 
 ///////////////////////////////////////////
 // SENSOREGG GATT PROTOCOL (plan 0018)
@@ -265,3 +266,5 @@ void roleFreshnessStamp(RoleFreshness& f, Role role, uint32_t atMs,
 bool roleFresh(const RoleFreshness& f, Role role, uint32_t nowMs);
 
 }  // namespace sensoregg_gatt
+
+#endif  // BIRDSEYE_SENSOREGG_GATT_H

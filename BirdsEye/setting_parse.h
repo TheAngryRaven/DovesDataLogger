@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SETTING_PARSE_H
+#define BIRDSEYE_SETTING_PARSE_H
 
 ///////////////////////////////////////////
 // SETTING VALUE PARSING (pure unit)
@@ -44,3 +45,5 @@ namespace setting_parse {
 bool parseIntSetting(const char* s, int* out);
 
 }  // namespace setting_parse
+
+#endif  // BIRDSEYE_SETTING_PARSE_H

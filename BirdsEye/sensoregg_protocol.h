@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SENSOREGG_PROTOCOL_H
+#define BIRDSEYE_SENSOREGG_PROTOCOL_H
 
 ///////////////////////////////////////////
 // SENSOREGG PW-ADV PROTOCOL (v1 + v2)
@@ -207,3 +208,5 @@ bool macIsWildcard(const uint8_t mac[6]);
 bool macAccepts(const uint8_t filterHuman[6], const uint8_t peerLsbFirst[6]);
 
 }  // namespace sensoregg_protocol
+
+#endif  // BIRDSEYE_SENSOREGG_PROTOCOL_H

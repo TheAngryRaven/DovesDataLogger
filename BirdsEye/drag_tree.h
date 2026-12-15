@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_DRAG_TREE_H
+#define BIRDSEYE_DRAG_TREE_H
 
 #include <stdint.h>
 
@@ -150,3 +151,5 @@ unsigned long reactionTimeMs(uint64_t runStartEpochMs, uint64_t greenEpochMs);
 bool stripActive(Stage st);
 
 }  // namespace drag_tree
+
+#endif  // BIRDSEYE_DRAG_TREE_H

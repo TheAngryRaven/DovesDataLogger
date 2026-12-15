@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_TRACK_JSON_H
+#define BIRDSEYE_TRACK_JSON_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -82,3 +83,5 @@ int formatTrackFile(char* out, size_t outSize,
                     const char* dateCreated);
 
 }  // namespace track_json
+
+#endif  // BIRDSEYE_TRACK_JSON_H
