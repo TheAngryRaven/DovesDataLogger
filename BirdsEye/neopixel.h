@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_NEOPIXEL_H
+#define BIRDSEYE_NEOPIXEL_H
 
 #include <stdint.h>
 
@@ -104,3 +105,5 @@ void neopixelNotifyPurpleSector();
 // same frame whenever the last sector of a purple lap is also purple,
 // and re-arming the shorter sector animation there would stomp it.
 void neopixelNotifyPurpleLap();
+
+#endif  // BIRDSEYE_NEOPIXEL_H

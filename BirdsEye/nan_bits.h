@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_NAN_BITS_H
+#define BIRDSEYE_NAN_BITS_H
 
 ///////////////////////////////////////////
 // NaN DETECTION THAT SURVIVES -Ofast
@@ -30,3 +31,5 @@ static inline bool isNanF(float f) {
   memcpy(&u, &f, sizeof u);
   return (u & 0x7F800000u) == 0x7F800000u && (u & 0x007FFFFFu) != 0u;
 }
+
+#endif  // BIRDSEYE_NAN_BITS_H

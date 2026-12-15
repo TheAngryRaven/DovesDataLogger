@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_GPS_FUNCTIONS_H
+#define BIRDSEYE_GPS_FUNCTIONS_H
 
 ///////////////////////////////////////////
 // GPS MODULE
@@ -87,3 +88,5 @@ uint32_t gpsStatsRingFullEvents();
 uint32_t gpsStatsIsrLatencyMaxUs();
 uint16_t gpsStatsDrainMaxBytes();
 uint32_t gpsStatsCoreSatEvents();
+
+#endif  // BIRDSEYE_GPS_FUNCTIONS_H

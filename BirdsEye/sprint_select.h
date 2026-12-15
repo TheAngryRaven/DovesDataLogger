@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SPRINT_SELECT_H
+#define BIRDSEYE_SPRINT_SELECT_H
 
 ///////////////////////////////////////////
 // SPRINT MODE SELECTION LOGIC (pure, host-tested)
@@ -86,3 +87,5 @@ Kind chooseKind(bool circuitInRange, bool sprintInRange, Pref pref,
                 bool sprintCourseCreatedToday);
 
 }  // namespace sprint_select
+
+#endif  // BIRDSEYE_SPRINT_SELECT_H

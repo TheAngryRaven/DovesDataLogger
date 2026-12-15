@@ -18,7 +18,8 @@
 // via the Device Information Service (see bluetooth.ino) so a companion
 // (DovesDataViewer) can compare it against the latest GitHub release and
 // decide whether an OTA update is needed. Keep this in sync with the release
-// git tag (tag v2.0.0 -> "2.0.0") and the CHANGELOG.
+// git tag (tag v2.0.0 -> "2.0.0") and the CHANGELOG — release.yml refuses a
+// tag that disagrees with the quoted literal below.
 //
 // Beta/nightly builds override it from the build flag: the beta workflow
 // passes -DFIRMWARE_VERSION_OVERRIDE=<base>-beta.<gitsha> as a bare token —
@@ -31,10 +32,10 @@
 #ifdef FIRMWARE_VERSION_OVERRIDE
   #define FIRMWARE_VERSION _BE_TOSTRING(FIRMWARE_VERSION_OVERRIDE)
 #else
-  // The 4.1.0 release cut (matches the v4.1.0 tag). The webapp still keys
+  // The 4.2.0 release cut (matches the v4.2.0 tag). The webapp still keys
   // the track JSON budget off this — 8 KB at or above 3.2.0 — so never
   // stamp a build below that line again.
-  #define FIRMWARE_VERSION "4.1.0"
+  #define FIRMWARE_VERSION "4.2.0"
 #endif
 
 ///////////////////////////////////////////

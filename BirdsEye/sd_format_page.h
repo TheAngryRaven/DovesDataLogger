@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SD_FORMAT_PAGE_H
+#define BIRDSEYE_SD_FORMAT_PAGE_H
 
 #include <stdint.h>
 
@@ -71,3 +72,5 @@ void begin(State& s, uint32_t nowMs);
 Exit step(State& s, const Inputs& in);
 
 }  // namespace sd_format_page
+
+#endif  // BIRDSEYE_SD_FORMAT_PAGE_H
