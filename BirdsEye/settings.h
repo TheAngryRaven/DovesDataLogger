@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SETTINGS_H
+#define BIRDSEYE_SETTINGS_H
 
 ///////////////////////////////////////////
 // SETTINGS MODULE
@@ -65,3 +66,5 @@ bool removeSetting(const char* key);
 // Delete the settings file and re-create with fresh defaults
 // (rolls a new random BLE name and PIN).
 bool resetSettings();
+
+#endif  // BIRDSEYE_SETTINGS_H

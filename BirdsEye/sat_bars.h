@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SAT_BARS_H
+#define BIRDSEYE_SAT_BARS_H
 
 #include <stdint.h>
 
@@ -49,3 +50,5 @@ int layout(const uint8_t* cno, int count, int areaW, int areaH, Bar* out,
            int maxBars);
 
 }  // namespace sat_bars
+
+#endif  // BIRDSEYE_SAT_BARS_H

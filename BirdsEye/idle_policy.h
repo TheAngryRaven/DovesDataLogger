@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_IDLE_POLICY_H
+#define BIRDSEYE_IDLE_POLICY_H
 
 /*
  * idle_policy — the auto-idle session-end decision table (pure logic).
@@ -91,3 +92,5 @@ void rearmGrace(Clock& c, uint32_t nowMs);
 bool advance(Clock& c, const Decision& d, uint32_t nowMs);
 
 }  // namespace idle_policy
+
+#endif  // BIRDSEYE_IDLE_POLICY_H

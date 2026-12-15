@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_CAMERA_FSM_H
+#define BIRDSEYE_CAMERA_FSM_H
 
 /*
  * camera_fsm — Insta360 X4 auto-record state machine (pure logic).
@@ -174,3 +175,5 @@ Action step(Fsm& f, const Inputs& in);
 const char* stateName(State s);
 
 }  // namespace camera_fsm
+
+#endif  // BIRDSEYE_CAMERA_FSM_H

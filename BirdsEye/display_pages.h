@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_DISPLAY_PAGES_H
+#define BIRDSEYE_DISPLAY_PAGES_H
 
 // Build feature flags (BIRDSEYE_ENABLE_SENSOREGG below). Included here
 // rather than left to Arduino's .ino concatenation so the declarations and
@@ -83,3 +84,5 @@ void displayPage_stop_logging_confirm();
 
 // Animated overlay shown while DovesLapTimer is mid-crossing.
 void displayCrossing();
+
+#endif  // BIRDSEYE_DISPLAY_PAGES_H

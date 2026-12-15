@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_FILENAME_VALIDATOR_H
+#define BIRDSEYE_FILENAME_VALIDATOR_H
 
 ///////////////////////////////////////////
 // FILENAME VALIDATION
@@ -36,3 +37,5 @@ constexpr size_t kMaxBleFilenameLen = 24;
 bool isValidFilename(const char* name, size_t max_len);
 
 }  // namespace filename_validator
+
+#endif  // BIRDSEYE_FILENAME_VALIDATOR_H

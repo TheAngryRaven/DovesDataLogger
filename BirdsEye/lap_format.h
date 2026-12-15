@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_LAP_FORMAT_H
+#define BIRDSEYE_LAP_FORMAT_H
 
 ///////////////////////////////////////////
 // LAP TIME FORMATTING
@@ -40,3 +41,5 @@ void formatLapTime(unsigned long ms, ZeroMinutesStyle style,
                    char* buf, size_t bufSize);
 
 }  // namespace lap_format
+
+#endif  // BIRDSEYE_LAP_FORMAT_H

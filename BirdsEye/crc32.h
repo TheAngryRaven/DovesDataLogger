@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_CRC32_H
+#define BIRDSEYE_CRC32_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -47,3 +48,5 @@ char* toHex(uint32_t crc, char* out);
 bool fromHex(const char* str, uint32_t& out);
 
 }  // namespace crc32
+
+#endif  // BIRDSEYE_CRC32_H

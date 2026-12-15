@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_TACH_FILTER_H
+#define BIRDSEYE_TACH_FILTER_H
 
 #include <stdint.h>
 
@@ -245,3 +246,5 @@ int clampCylinderCount(int cylinderCount);
 bool rpmIsInferred(int cylinderCount);
 
 }  // namespace tach_filter
+
+#endif  // BIRDSEYE_TACH_FILTER_H

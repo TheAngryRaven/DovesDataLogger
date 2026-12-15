@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_LED_STATUS_H
+#define BIRDSEYE_LED_STATUS_H
 
 #include <stdint.h>
 
@@ -149,3 +150,5 @@ CamLevel cameraLevel(bool paired, bool sessionActive, bool linkUp,
 led_frame::Rgb evalMode(Mode m, const Inputs& in, State& s, uint32_t nowMs);
 
 }  // namespace led_status
+
+#endif  // BIRDSEYE_LED_STATUS_H

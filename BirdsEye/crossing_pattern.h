@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_CROSSING_PATTERN_H
+#define BIRDSEYE_CROSSING_PATTERN_H
 
 ///////////////////////////////////////////
 // CROSSING ANIMATION PATTERN (pure, host-tested)
@@ -46,3 +47,5 @@ struct Rect {
 int frameRects(bool flip, Rect* out, int maxOut);
 
 }  // namespace crossing_pattern
+
+#endif  // BIRDSEYE_CROSSING_PATTERN_H

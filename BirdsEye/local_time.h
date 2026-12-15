@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_LOCAL_TIME_H
+#define BIRDSEYE_LOCAL_TIME_H
 
 ///////////////////////////////////////////
 // LOCAL TIME — a fixed UTC offset, nothing more
@@ -73,3 +74,5 @@ bool isNight(uint16_t minuteOfDay, uint16_t dayStartMin,
              uint16_t nightStartMin);
 
 }  // namespace local_time
+
+#endif  // BIRDSEYE_LOCAL_TIME_H

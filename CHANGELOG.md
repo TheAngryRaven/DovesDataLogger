@@ -93,6 +93,14 @@ loop profiler).
   SPRINT). The run state machine is the host-tested `drag_timer` unit.
 
 ### Changed
+- **CI: static analysis passes on the new runner image.** GitHub moved
+  `ubuntu-latest` to 26.04, whose clang-tidy 21 adds
+  `portability-avoid-pragma-once` and a stricter pointee
+  `misc-const-correctness`; together they failed the job on code that
+  had not changed. The firmware headers now use include guards
+  (`BIRDSEYE_<NAME>_H`) instead of `#pragma once`, and the one flagged
+  `strtok` cursor in `dovex_header.cpp` is `const char*`. No behavior
+  change; the simulator's host-only headers are untouched.
 - **CI: stale DovesLapTimer-pin notes corrected.** `compile-sketch.yml`
   claimed the release pin could not compile BETA source (no tag carrying
   `CrossingEngine`/`SprintTimer`), and CLAUDE.md said the sim pins the
