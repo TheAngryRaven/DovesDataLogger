@@ -1,22 +1,22 @@
 {
-  "version": "4.1.0",
-  "releaseTag": "v4.1.0",
-  "publishedAt": "2026-08-24T22:11:03Z",
-  "releaseNotes": "https://github.com/TheAngryRaven/DovesDataLogger/releases/tag/v4.1.0",
+  "version": "4.2.0",
+  "releaseTag": "v4.2.0",
+  "publishedAt": "2026-12-15T21:10:11Z",
+  "releaseNotes": "https://github.com/TheAngryRaven/DovesDataLogger/releases/tag/v4.2.0",
   "builds": {
     "BirdsEye-sense": {
       "variant": "sense",
-      "dfuZip": "https://theangryraven.github.io/DovesDataLogger/firmware/4.1.0/BirdsEye-sense.zip",
-      "appBin": "https://theangryraven.github.io/DovesDataLogger/firmware/4.1.0/BirdsEye-sense.bin",
-      "appCrc32": "f540ab47",
-      "appSize": 362048
+      "dfuZip": "https://theangryraven.github.io/DovesDataLogger/firmware/4.2.0/BirdsEye-sense.zip",
+      "appBin": "https://theangryraven.github.io/DovesDataLogger/firmware/4.2.0/BirdsEye-sense.bin",
+      "appCrc32": "f91bd2bc",
+      "appSize": 374276
     },
     "BirdsEye-nonsense": {
       "variant": "nonsense",
-      "dfuZip": "https://theangryraven.github.io/DovesDataLogger/firmware/4.1.0/BirdsEye-nonsense.zip",
-      "appBin": "https://theangryraven.github.io/DovesDataLogger/firmware/4.1.0/BirdsEye-nonsense.bin",
-      "appCrc32": "7f5af5de",
-      "appSize": 362048
+      "dfuZip": "https://theangryraven.github.io/DovesDataLogger/firmware/4.2.0/BirdsEye-nonsense.zip",
+      "appBin": "https://theangryraven.github.io/DovesDataLogger/firmware/4.2.0/BirdsEye-nonsense.bin",
+      "appCrc32": "bc625352",
+      "appSize": 374260
     }
   }
 }
