@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_USB_MSC_H
+#define BIRDSEYE_USB_MSC_H
 
 ///////////////////////////////////////////
 // USB MASS STORAGE MODULE
@@ -37,3 +38,5 @@ bool USB_MSC_ENABLE();
 // (WDT-fed), syncs the card, then reboots (NVIC_SystemReset) so the host
 // drive drops and the firmware remounts a fresh filesystem.
 void USB_MSC_DISABLE();
+
+#endif  // BIRDSEYE_USB_MSC_H

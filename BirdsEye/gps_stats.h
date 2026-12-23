@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_GPS_STATS_H
+#define BIRDSEYE_GPS_STATS_H
 
 #include <stdint.h>
 
@@ -64,3 +65,5 @@ void windowUpdate(DropMonitor& m, uint32_t framesReceived,
                   uint32_t elapsedMs, uint16_t rateHz);
 
 }  // namespace gps_stats
+
+#endif  // BIRDSEYE_GPS_STATS_H

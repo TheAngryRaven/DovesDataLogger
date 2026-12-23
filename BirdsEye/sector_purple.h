@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SECTOR_PURPLE_H
+#define BIRDSEYE_SECTOR_PURPLE_H
 
 #include <stdint.h>
 
@@ -111,3 +112,5 @@ void reset(State& s);
 Event update(State& s, const Sample& in);
 
 }  // namespace sector_purple
+
+#endif  // BIRDSEYE_SECTOR_PURPLE_H

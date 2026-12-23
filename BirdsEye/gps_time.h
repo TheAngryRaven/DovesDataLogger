@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_GPS_TIME_H
+#define BIRDSEYE_GPS_TIME_H
 
 ///////////////////////////////////////////
 // GPS TIME HELPERS
@@ -51,3 +52,5 @@ uint64_t epochNowMs(uint64_t lastPvtEpochMs, uint32_t pvtArrivalMillis,
 size_t u64ToDecimalString(uint64_t val, char* buf, size_t buf_size);
 
 }  // namespace gps_time
+
+#endif  // BIRDSEYE_GPS_TIME_H

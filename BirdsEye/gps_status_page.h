@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_GPS_STATUS_PAGE_H
+#define BIRDSEYE_GPS_STATUS_PAGE_H
 
 #include <stdint.h>
 
@@ -92,3 +93,5 @@ void begin(State& s, uint32_t nowMs);
 Exit step(State& s, const Inputs& in);
 
 }  // namespace gps_status_page
+
+#endif  // BIRDSEYE_GPS_STATUS_PAGE_H

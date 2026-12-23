@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_TACHOMETER_H
+#define BIRDSEYE_TACHOMETER_H
 
 ///////////////////////////////////////////
 // TACHOMETER MODULE
@@ -28,3 +29,5 @@ void TACH_LOOP();
 // (plan 0009). Pickup-health diagnostic for the tach page's debug line;
 // nothing behaves differently on it.
 uint16_t tachRejectedPeriods();
+
+#endif  // BIRDSEYE_TACHOMETER_H

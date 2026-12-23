@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_DOVEX_HEADER_H
+#define BIRDSEYE_DOVEX_HEADER_H
 
 ///////////////////////////////////////////
 // DOVEX HEADER FORMAT
@@ -95,3 +96,5 @@ bool parse(const char* buf, size_t bufSize,
            size_t& outLapCount);
 
 }  // namespace dovex_header
+
+#endif  // BIRDSEYE_DOVEX_HEADER_H

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SHA256_H
+#define BIRDSEYE_SHA256_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -40,3 +41,5 @@ void hmac(const void* key, size_t keyLen, const void* msg, size_t msgLen,
           uint8_t out[kDigestLen]);
 
 }  // namespace sha256
+
+#endif  // BIRDSEYE_SHA256_H

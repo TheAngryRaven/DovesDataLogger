@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_REPLAY_H
+#define BIRDSEYE_REPLAY_H
 
 ///////////////////////////////////////////
 // REPLAY MODULE
@@ -39,3 +40,5 @@ bool readReplayLine(File& file, char* buffer, int bufferSize);
 // populate dovexReplay* globals plus lapHistory[]. Returns false if
 // the header is empty/incomplete (e.g. session ended in a crash).
 bool parseDovexHeader(const char* filename);
+
+#endif  // BIRDSEYE_REPLAY_H

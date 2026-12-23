@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SD_PROBE_H
+#define BIRDSEYE_SD_PROBE_H
 
 #include <stdint.h>
 
@@ -59,3 +60,5 @@ enum class Verdict : uint8_t {
 Verdict classify(const Attempt& a, int volumeFailuresBefore);
 
 }  // namespace sd_probe
+
+#endif  // BIRDSEYE_SD_PROBE_H

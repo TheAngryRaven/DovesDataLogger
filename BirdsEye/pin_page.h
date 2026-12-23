@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_PIN_PAGE_H
+#define BIRDSEYE_PIN_PAGE_H
 
 #include <stdint.h>
 
@@ -74,3 +75,5 @@ uint32_t revealSecondsLeft(State& s, uint32_t nowMs);
 uint32_t holdSecondsLeft(const State& s, uint32_t nowMs);
 
 }  // namespace pin_page
+
+#endif  // BIRDSEYE_PIN_PAGE_H

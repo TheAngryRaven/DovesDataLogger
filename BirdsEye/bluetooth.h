@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_BLUETOOTH_H
+#define BIRDSEYE_BLUETOOTH_H
 
 #include "project.h"
 
@@ -143,3 +144,5 @@ uint16_t bleLinkIntervalUnits();
 // 0 = no peer. A link that ignored the 2M request pays double airtime per
 // packet (plan 0012).
 uint8_t bleLinkPhy();
+
+#endif  // BIRDSEYE_BLUETOOTH_H

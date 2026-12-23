@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_LED_MODES_H
+#define BIRDSEYE_LED_MODES_H
 
 #include <stdint.h>
 
@@ -179,3 +180,5 @@ constexpr uint32_t kSearchBouncePeriodMs = 1600;
 void renderSearchPip(uint32_t tMs, led_frame::Rgb out[led_frame::kStripCount]);
 
 }  // namespace led_modes
+
+#endif  // BIRDSEYE_LED_MODES_H

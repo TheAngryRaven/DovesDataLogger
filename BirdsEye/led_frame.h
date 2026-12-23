@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_LED_FRAME_H
+#define BIRDSEYE_LED_FRAME_H
 
 #include <stdint.h>
 
@@ -83,3 +84,5 @@ void applyCap(Frame& f, uint8_t cap);
 Rgb add(Rgb a, Rgb b);
 
 }  // namespace led_frame
+
+#endif  // BIRDSEYE_LED_FRAME_H

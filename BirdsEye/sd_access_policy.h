@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SD_ACCESS_POLICY_H
+#define BIRDSEYE_SD_ACCESS_POLICY_H
 
 ///////////////////////////////////////////
 // SD ACCESS ARBITRATION POLICY
@@ -60,3 +61,5 @@ int ownerAfterAcquire(int current, int requested);
 bool releaseClears(int current, int releasing);
 
 }  // namespace sd_access_policy
+
+#endif  // BIRDSEYE_SD_ACCESS_POLICY_H

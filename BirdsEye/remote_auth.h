@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_REMOTE_AUTH_H
+#define BIRDSEYE_REMOTE_AUTH_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -213,3 +214,5 @@ RemoteEnd remoteSessionEnd(const RemoteSessionInputs& in);
 const char* remoteEndToken(RemoteEnd e);
 
 }  // namespace remote_auth
+
+#endif  // BIRDSEYE_REMOTE_AUTH_H

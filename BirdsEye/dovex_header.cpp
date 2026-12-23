@@ -196,7 +196,7 @@ bool parse(const char* buf, size_t bufSize,
   char lapsBuf[kHeaderSize];
   boundedCopy(lapsBuf, sizeof(lapsBuf), lineBegin, lineLen);
 
-  char* tok = strtok(lapsBuf, ",");
+  const char* tok = strtok(lapsBuf, ",");
   while (tok != nullptr && outLapCount < maxLaps) {
     const unsigned long v = strtoul(tok, nullptr, 10);
     if (v > 0) {

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_FIRMWARE_OTA_H
+#define BIRDSEYE_FIRMWARE_OTA_H
 
 #include <stdint.h>
 
@@ -72,3 +73,5 @@ void FW_OTA_LOOP();
 
 // Abort any in-flight OTA and free resources (call on BLE disconnect).
 void fwReset();
+
+#endif  // BIRDSEYE_FIRMWARE_OTA_H

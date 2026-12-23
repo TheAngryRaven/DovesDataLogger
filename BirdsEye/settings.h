@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SETTINGS_H
+#define BIRDSEYE_SETTINGS_H
 
 ///////////////////////////////////////////
 // SETTINGS MODULE
@@ -78,3 +79,5 @@ bool hwRandomBytes(uint8_t* out, size_t n);
 // A fresh 4-digit BLE PIN (1000-9999) from the hardware RNG into `out`
 // (at least 5 bytes).
 void generateBlePin(char* out);
+
+#endif  // BIRDSEYE_SETTINGS_H

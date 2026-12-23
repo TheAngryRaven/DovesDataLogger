@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_COURSE_CREATOR_H
+#define BIRDSEYE_COURSE_CREATOR_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -296,3 +297,5 @@ bool generatedDateCreated(char* out, size_t outSize,
                           uint8_t hour, uint8_t minute);
 
 }  // namespace course_creator
+
+#endif  // BIRDSEYE_COURSE_CREATOR_H

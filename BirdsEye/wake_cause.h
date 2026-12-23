@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_WAKE_CAUSE_H
+#define BIRDSEYE_WAKE_CAUSE_H
 
 #include <stdint.h>
 
@@ -85,3 +86,5 @@ bool tachIdleIsHigh(unsigned highSamples, unsigned totalSamples);
 const char* shortName(Cause c);
 
 }  // namespace wake_cause
+
+#endif  // BIRDSEYE_WAKE_CAUSE_H

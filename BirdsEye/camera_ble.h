@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_CAMERA_BLE_H
+#define BIRDSEYE_CAMERA_BLE_H
 
 #include <stdint.h>
 #include <stddef.h>
@@ -188,3 +189,5 @@ bool cameraTestRecord();
 // ce82 power-off (streamed 3s hold). Returns true if it could reach the
 // camera (connected + subscribed).
 bool cameraTestPowerOff();
+
+#endif  // BIRDSEYE_CAMERA_BLE_H

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_SD_FUNCTIONS_H
+#define BIRDSEYE_SD_FUNCTIONS_H
 
 ///////////////////////////////////////////
 // SD CARD MODULE
@@ -187,3 +188,5 @@ struct SdSprintPrunePlan {
 // nothing to prune. Takes the SD mutex itself.
 SdCourseWriteResult sdPlanSprintPrune(const CreatedCourseWrite& req,
                                       SdSprintPrunePlan& out);
+
+#endif  // BIRDSEYE_SD_FUNCTIONS_H

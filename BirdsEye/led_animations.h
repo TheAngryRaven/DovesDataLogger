@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_LED_ANIMATIONS_H
+#define BIRDSEYE_LED_ANIMATIONS_H
 
 #include <stdint.h>
 
@@ -74,3 +75,5 @@ bool renderPurple(uint32_t tMs, uint32_t seed, led_frame::Frame& out);
 bool renderPurpleLap(uint32_t tMs, uint32_t seed, led_frame::Frame& out);
 
 }  // namespace led_animations
+
+#endif  // BIRDSEYE_LED_ANIMATIONS_H

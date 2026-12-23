@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_LOOP_PROFILE_H
+#define BIRDSEYE_LOOP_PROFILE_H
 
 #include <stdint.h>
 
@@ -158,3 +159,5 @@ bool rollup(State& s, uint32_t nowTicks, uint32_t nowMs, uint32_t windowMs,
             uint32_t ticksPerUs, Report& out);
 
 }  // namespace loop_profile
+
+#endif  // BIRDSEYE_LOOP_PROFILE_H

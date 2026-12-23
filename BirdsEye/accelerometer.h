@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BIRDSEYE_ACCELEROMETER_H
+#define BIRDSEYE_ACCELEROMETER_H
 
 ///////////////////////////////////////////
 // ACCELEROMETER MODULE
@@ -18,3 +19,5 @@ extern float  accelZ;
 
 void ACCEL_SETUP();
 void ACCEL_LOOP();
+
+#endif  // BIRDSEYE_ACCELEROMETER_H
