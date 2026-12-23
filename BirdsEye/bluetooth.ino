@@ -705,7 +705,7 @@ void bleFileRequestCallback(uint16_t conn_hdl, BLECharacteristic* chr, uint8_t* 
   }
 
   debug(F("BLE: Received command: ["));
-  debug(buffer);
+  debug(remote_auth::loggableCommand(buffer));
   debugln(F("]"));
 
   // Plan 0019: a remotely started (locked) session may only run the PIN
@@ -1446,7 +1446,7 @@ static void processFileCommand() {
 
 void processSettingsCommand() {
   debug(F("BLE: Processing settings cmd: ["));
-  debug(settingsCmdBuffer);
+  debug(remote_auth::loggableCommand(settingsCmdBuffer));
   debugln(F("]"));
 
   if (strcmp(settingsCmdBuffer, "SLIST") == 0) {
@@ -1615,7 +1615,7 @@ void processSettingsCommand() {
     }
   } else {
     debug(F("BLE: Unknown settings cmd: ["));
-    debug(settingsCmdBuffer);
+    debug(remote_auth::loggableCommand(settingsCmdBuffer));
     debugln(F("]"));
   }
 }

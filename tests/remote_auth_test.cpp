@@ -1,6 +1,7 @@
 #include "doctest.h"
 
 #include <cstring>
+#include <initializer_list>
 
 #include "remote_auth.h"
 
@@ -393,6 +394,14 @@ TEST_CASE("a download longer than the idle limit doesn't end the session as it f
   CHECK(remoteSessionEnd(in) == RemoteEnd::kNone);
   in.nowMs = in.lastBusyMs + kRemoteIdleMs;
   CHECK(remoteSessionEnd(in) == RemoteEnd::kIdle);
+}
+
+TEST_CASE("a PIN write is never loggable, other commands are untouched") {
+  CHECK(std::strstr(loggableCommand("SSET:bluetooth_pin=4821"), "4821") == nullptr);
+  CHECK(std::strstr(loggableCommand("SSET:bluetooth_pin=48213"), "4821") == nullptr);
+  for (const char* cmd : {"SSET:driver_name=Dove", "SGET:bluetooth_pin", "SLIST", "LIST", ""}) {
+    CHECK(loggableCommand(cmd) == cmd);
+  }
 }
 
 TEST_CASE("remote end tokens") {

@@ -159,6 +159,14 @@ bool isProtectedSettingKey(const char* key) {
   return key != nullptr && strcmp(key, "bluetooth_pin") == 0;
 }
 
+const char* loggableCommand(const char* cmd) {
+  static constexpr char kPinWrite[] = "SSET:bluetooth_pin=";
+  if (cmd && strncmp(cmd, kPinWrite, sizeof(kPinWrite) - 1) == 0) {
+    return "SSET:bluetooth_pin=<hidden>";
+  }
+  return cmd;
+}
+
 bool cameraWantsRadio(const CameraInputs& in, bool& engineLatch) {
   if (!in.paired || in.rpm < kCameraReleaseRpm) {
     engineLatch = false;

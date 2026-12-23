@@ -147,6 +147,10 @@ bool commandAllowed(Mode mode, bool authed, const char* cmd);
 // Settings that SLIST must omit and SGET must refuse (SERR:PROTECTED).
 bool isProtectedSettingKey(const char* key);
 
+// `cmd` as it may be printed to the debug serial: a write to a protected
+// setting comes back as fixed text without its value, anything else as is.
+const char* loggableCommand(const char* cmd);
+
 // What the camera is doing, as far as the radio is concerned.
 struct CameraInputs {
   bool fsmIdleOrUnpaired = true;  // camera_fsm state is kUnpaired or kIdle
