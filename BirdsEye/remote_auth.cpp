@@ -51,7 +51,7 @@ void toHex(const uint8_t* bytes, size_t len, char* out) {
 void computeAnswer(const char* pin, const char* nonceHex, char* out) {
   char msg[8 + kNonceHexLen + 1];
   size_t n = 0;
-  const char* parts[] = {"BEAUTH1|", nonceHex};
+  const char* const parts[] = {"BEAUTH1|", nonceHex};
   for (const char* part : parts) {
     for (size_t i = 0; part[i] != '\0' && n < sizeof(msg) - 1; ++i) msg[n++] = part[i];
   }
