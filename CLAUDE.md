@@ -781,7 +781,7 @@ loop()  ~250 Hz
   reboot — on engine > 500 rpm whether or not a camera is paired
   (`AUTH:ENGINE`), on the camera wanting the radio (`AUTH:CAMERA`), or
   after 10 min without a request (`AUTH:IDLE`; an in-flight transfer counts
-  as activity). Nobody at the logger started it, so without these it could
+  as activity, and the 10 min run from its end). Nobody at the logger started it, so without these it could
   park the logger with no logging, auto-race or idle shutdown. Remote start
   never calls `CAMERA_FORCE_RELEASE()`. The PIN
   only blocks other people in the pits — the link is unencrypted, so a

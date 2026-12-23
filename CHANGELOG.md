@@ -30,7 +30,8 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
   app is told why (`AUTH:ENGINE`, `AUTH:CAMERA`, `AUTH:IDLE`), then the
   logger reboots as after any transfer — when the engine starts (camera
   paired or not), when the camera needs the radio, or after 10 minutes
-  without a request. Before, an app left connected kept the logger parked
+  without a request (counted from the end of any download still running).
+  Before, an app left connected kept the logger parked
   with no logging, no auto-race and no idle shutdown.
 - **The camera always wins the radio.** Remote standby never advertises
   while a paired Insta360 is doing anything, the camera bench page is open,

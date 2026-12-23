@@ -136,6 +136,8 @@ static volatile uint16_t bleDroppingConnHandle = BLE_CONN_HANDLE_INVALID;
 static const uint32_t BLE_DROP_SETTLE_MS = 1000;
 // Last write to the request characteristic — the remote-session idle clock.
 static volatile uint32_t bleLastRequestMs = 0;
+// Last main-loop pass with a transfer streaming; main loop only.
+static uint32_t bleLastBusyMs = 0;
 // Hysteresis state for a paired camera's engine claim (remote_auth).
 static bool bleCameraEngineLatch = false;
 // Post-squat quiet period for the menu advert (remote_auth::kSquatBackoffMs).
@@ -1074,6 +1076,7 @@ static void bleStandbyPromote() {
   bleStandbyActive = false;
   bleRemoteSession = true;
   bleLastRequestMs = millis();  // the idle clock starts at the handshake
+  bleLastBusyMs = millis();
   blePinServed = false;
   sdSetTransferSpeed(true);
   SENSOREGG_SLEEP();  // same guarantee BLE_SETUP() gives the transfer link
@@ -1200,6 +1203,8 @@ void bleRemoteSessionGuard() {
   in.busy = bleTransferInProgress || trackUploadActive || fwReceiving();
   in.lastRequestMs = bleLastRequestMs;
   in.nowMs = millis();
+  if (in.busy) bleLastBusyMs = in.nowMs;
+  in.lastBusyMs = bleLastBusyMs;
   const remote_auth::RemoteEnd end = remote_auth::remoteSessionEnd(in);
   if (end == remote_auth::RemoteEnd::kNone) return;
 

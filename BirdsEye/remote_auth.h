@@ -201,12 +201,15 @@ struct RemoteSessionInputs {
   bool cameraWantsRadio = false;
   bool busy = false;              // a download / upload / OTA stream in flight
   uint32_t lastRequestMs = 0;     // last write to the request characteristic
+  uint32_t lastBusyMs = 0;        // last pass `busy` was true (session start if never)
   uint32_t nowMs = 0;
 };
 
 // Engine first (it also covers a paired camera's own engine wake), then the
 // camera, then idleness. An in-flight transfer is activity — a long
-// download is one command — but never outranks the engine or the camera.
+// download is one command — but never outranks the engine or the camera. The
+// idle time runs from the END of a transfer: measured from the request, a
+// download longer than kRemoteIdleMs would end the session as it finished.
 // An accepted OTA apply is never interrupted: it reboots on its own.
 RemoteEnd remoteSessionEnd(const RemoteSessionInputs& in);
 

@@ -177,7 +177,10 @@ RemoteEnd remoteSessionEnd(const RemoteSessionInputs& in) {
   if (in.otaApplyPending) return RemoteEnd::kNone;
   if (in.rpm > kEngineRunningRpm) return RemoteEnd::kEngine;
   if (in.cameraWantsRadio) return RemoteEnd::kCamera;
-  if (!in.busy && uint32_t(in.nowMs - in.lastRequestMs) >= kRemoteIdleMs) return RemoteEnd::kIdle;
+  if (!in.busy && uint32_t(in.nowMs - in.lastRequestMs) >= kRemoteIdleMs &&
+      uint32_t(in.nowMs - in.lastBusyMs) >= kRemoteIdleMs) {
+    return RemoteEnd::kIdle;
+  }
   return RemoteEnd::kNone;
 }
 

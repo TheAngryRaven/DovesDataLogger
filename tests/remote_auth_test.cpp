@@ -369,6 +369,7 @@ TEST_CASE("a remote session ends on the engine, the camera, or idleness") {
   // Wrap-safe.
   i.busy = false;
   i.lastRequestMs = 0xffffff00u;
+  i.lastBusyMs = 0xffffff00u;
   i.nowMs = 0xffffff00u + kRemoteIdleMs;
   CHECK(remoteSessionEnd(i) == RemoteEnd::kIdle);
   i.nowMs = 100;
@@ -379,6 +380,19 @@ TEST_CASE("a remote session ends on the engine, the camera, or idleness") {
   o.otaApplyPending = true;
   o.nowMs = o.lastRequestMs + kRemoteIdleMs;
   CHECK(remoteSessionEnd(o) == RemoteEnd::kNone);
+}
+
+TEST_CASE("a download longer than the idle limit doesn't end the session as it finishes") {
+  RemoteSessionInputs in;
+  in.lastRequestMs = 1000;  // the GET
+  in.lastBusyMs = 1000 + kRemoteIdleMs + 60000;  // still streaming 11 min later
+  in.nowMs = in.lastBusyMs + 5;
+  CHECK(remoteSessionEnd(in) == RemoteEnd::kNone);
+  // The full idle time runs from the end of the transfer.
+  in.nowMs = in.lastBusyMs + kRemoteIdleMs - 1;
+  CHECK(remoteSessionEnd(in) == RemoteEnd::kNone);
+  in.nowMs = in.lastBusyMs + kRemoteIdleMs;
+  CHECK(remoteSessionEnd(in) == RemoteEnd::kIdle);
 }
 
 TEST_CASE("remote end tokens") {
